@@ -1,3 +1,4 @@
+import { Clock } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { useCompetition } from '@/modules/competition/queries'
 import { Breadcrumbs } from '@/shared/components/PageHeader'
@@ -50,6 +51,7 @@ export default function CompetitionPage() {
               )}
               {competition.limit && (
                 <Badge variant="solid" size="lg">
+                  <Clock aria-hidden />
                   {competition.limit}
                 </Badge>
               )}

@@ -1,4 +1,4 @@
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, Package } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -106,7 +106,8 @@ export function RegistrationCard({ competition }: { competition: CompetitionDeta
       </p>
 
       {competition.where_is_ticket && (
-        <a href={competition.where_is_ticket} target="_blank" rel="noreferrer" className="text-[15px] font-semibold">
+        <a href={competition.where_is_ticket} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[15px] font-semibold">
+          <Package className="size-4 shrink-0" aria-hidden />
           {text.wherePack}
         </a>
       )}

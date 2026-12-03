@@ -37,9 +37,10 @@ export default function AboutPage() {
       <section className="page-container">
         <dl className="grid overflow-hidden rounded-3xl border bg-card sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse gap-1 border-b px-8 py-7 sm:border-r lg:border-b-0 lg:last:border-r-0">
+            <div key={stat.label} className="flex flex-col-reverse gap-1 border-b px-6 py-7 sm:border-r lg:border-b-0 lg:last:border-r-0">
               <dt className="text-[15px] text-muted-foreground">{stat.label}</dt>
-              <dd className="text-[34px] font-extrabold text-primary">{stat.value}</dd>
+              {/* "600 m – 42 km" bitta qatorda qolishi uchun — lg da 4 ustun tor, shrift ekran kengligiga qarab kichrayadi */}
+              <dd className="text-[34px] font-extrabold whitespace-nowrap text-primary lg:text-[clamp(26px,2.6vw,34px)]">{stat.value}</dd>
             </div>
           ))}
         </dl>
