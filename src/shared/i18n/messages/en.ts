@@ -199,6 +199,32 @@ export const en: Messages = {
       disclaimer: 'Paid entry fees are non-refundable. By registering, you agree to the terms of the Regulations.',
       wherePack: 'Where to pick up your race pack →',
     },
+    share: {
+      button: 'Share',
+      title: 'For Instagram Stories',
+      description: 'This is how your story will look. In the share sheet, choose Instagram → Stories.',
+      linkHint: 'In the story editor, add a “Link” sticker and paste the race address — it’s already copied.',
+      desktopHint: 'Instagram Stories can’t be posted from a computer: download the image or open this page on your phone.',
+      toStories: 'Share to Stories',
+      download: 'Download image',
+      copyLink: 'Copy link',
+      linkCopied: 'Link copied',
+      theme: 'Story colour',
+      themes: { dark: 'Dark', light: 'Light' },
+      previewAlt: (title: string) => `${title} — Instagram story`,
+      renderError: 'Couldn’t prepare the story image.',
+      shareError: 'Couldn’t share. Download the image and post it via Instagram.',
+      status: {
+        now: 'Registration open',
+        future: 'Coming soon',
+        past: 'Finished',
+      },
+      cta: {
+        now: 'I’m running — join me!',
+        future: 'Registration opens soon',
+        past: 'See the results',
+      },
+    },
   },
 
   results: {

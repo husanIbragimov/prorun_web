@@ -78,7 +78,11 @@ export default function ProfileLayout() {
 
       <ProfileStats userId={user.id} />
 
-      <nav aria-label={t.profile.sections} className="my-6 flex gap-1 overflow-x-auto border-b">
+      {/* Pastki chiziq inset soya bilan: -mb-px overflow ichida vertikal scroll paydo qilardi */}
+      <nav
+        aria-label={t.profile.sections}
+        className="my-6 flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-border)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {PROFILE_NAV.map((item) => (
           <NavLink
             key={item.to}
@@ -86,7 +90,7 @@ export default function ProfileLayout() {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                '-mb-px border-b-2 px-4 py-3.5 text-[15px] font-medium whitespace-nowrap text-muted-foreground hover:text-foreground',
+                'border-b-2 px-4 py-3.5 text-[15px] font-medium whitespace-nowrap text-muted-foreground hover:text-foreground',
                 isActive ? 'border-primary font-semibold text-secondary-foreground' : 'border-transparent',
               )
             }

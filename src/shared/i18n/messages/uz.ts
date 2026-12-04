@@ -199,6 +199,32 @@ export const uz = {
       disclaimer: 'Toʻlangan start badali qaytarilmaydi. Roʻyxatdan oʻtib, siz Nizom shartlariga rozilik bildirasiz.',
       wherePack: 'Start paketini qayerdan olish mumkin →',
     },
+    share: {
+      button: 'Ulashish',
+      title: 'Instagram Stories uchun',
+      description: 'Story shunday koʻrinadi. Ulashish oynasida Instagram → Stories ni tanlang.',
+      linkHint: 'Stories muharririda “Havola” stikerini qoʻshib, musobaqa manzilini qoʻying — u nusxalandi.',
+      desktopHint: 'Kompyuterdan Instagram Stories ga toʻgʻridan-toʻgʻri joylab boʻlmaydi: rasmni yuklab oling yoki sahifani telefonda oching.',
+      toStories: 'Stories ga ulashish',
+      download: 'Rasmni yuklab olish',
+      copyLink: 'Havolani nusxalash',
+      linkCopied: 'Havola nusxalandi',
+      theme: 'Story rangi',
+      themes: { dark: 'Tun', light: 'Kun' },
+      previewAlt: (title: string) => `${title} — Instagram story`,
+      renderError: 'Story rasmini tayyorlab boʻlmadi.',
+      shareError: 'Ulashib boʻlmadi. Rasmni yuklab olib, Instagram orqali joylang.',
+      status: {
+        now: 'Roʻyxat ochiq',
+        future: 'Tez orada',
+        past: 'Yakunlangan',
+      },
+      cta: {
+        now: 'Men ham yuguraman — qoʻshiling!',
+        future: 'Roʻyxat ochilishini kuting',
+        past: 'Natijalarni koʻring',
+      },
+    },
   },
 
   results: {

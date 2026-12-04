@@ -14,6 +14,7 @@ import { Heading, Text } from '@/shared/ui/typography'
 import { CompetitionInfo } from './components/CompetitionInfo'
 import { MobileRegisterBar } from './components/MobileRegisterBar'
 import { RegistrationCard } from './components/RegistrationCard'
+import { ShareStoryButton } from './components/ShareStoryButton'
 
 export default function CompetitionPage() {
   const id = Number(useParams().id)
@@ -63,9 +64,12 @@ export default function CompetitionPage() {
       {/* Mobilda roʻyxatdan oʻtish kartochkasi sarlavhadan keyin, desktopda — oʻng ustunda */}
       <div className="page-container grid items-start gap-6 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:pt-8">
         <div className="flex flex-col gap-2.5 lg:col-start-1">
-          <Heading as="h1" variant="h1">
-            {competition.title}
-          </Heading>
+          <div className="flex items-start justify-between gap-4">
+            <Heading as="h1" variant="h1" className="min-w-0">
+              {competition.title}
+            </Heading>
+            <ShareStoryButton competition={competition} coverUrl={coverUrl} />
+          </div>
           {(competition.sub_title || competition.period) && (
             <Text variant="lead">{[competition.period, competition.sub_title].filter(Boolean).join(' · ')}</Text>
           )}

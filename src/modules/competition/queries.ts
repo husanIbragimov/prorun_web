@@ -1,5 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { competitionApi } from './api'
+import { renderCompetitionStory, type StoryContent } from './story'
 import type { CompetitionFilters } from './types'
 
 /** Kesh kalitlari bir joyda — invalidatsiya qilishda adashmaslik uchun */
@@ -16,6 +17,7 @@ export const competitionKeys = {
   myActive: () => [...competitionKeys.my(), 'active'] as const,
   myPast: () => [...competitionKeys.my(), 'past'] as const,
   qr: (competitionId: number) => [...competitionKeys.my(), 'qr', competitionId] as const,
+  story: (content: StoryContent) => [...competitionKeys.all, 'story', content] as const,
 }
 
 export function useCategories() {
@@ -92,5 +94,22 @@ export function useJoinCompetition(competitionId: number) {
       void queryClient.invalidateQueries({ queryKey: competitionKeys.detail(competitionId) })
       void queryClient.invalidateQueries({ queryKey: competitionKeys.my() })
     },
+  })
+}
+
+/** Instagram story rasmi (PNG). Kalit — matn va muqova: til almashsa rasm qayta chiziladi */
+export function useCompetitionStory(content: StoryContent, enabled: boolean) {
+  return useQuery({
+    queryKey: competitionKeys.story(content),
+    // URL kesh bilan birga yashaydi: rasm bir necha yuz KB, sahifada bitta-ikkita boʻladi
+    queryFn: async () => {
+      const blob = await renderCompetitionStory(content)
+      return { blob, url: URL.createObjectURL(blob) }
+    },
+    enabled,
+    staleTime: Infinity,
+    retry: false,
+    // Dark/light almashtirilganda oldingi rasm skeletonga aylanib miltillamasin
+    placeholderData: keepPreviousData,
   })
 }

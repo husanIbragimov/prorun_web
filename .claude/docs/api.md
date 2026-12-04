@@ -73,5 +73,8 @@ Body/javob shakli hali tekshirilmagan (auth kerak).
   muqovasi `history_images` / `competition_maps[].maps` dan olinadi.
 - **To'lov:** `Participant.payment_link` / `payment_status` serializer'larda chiqarilmaydi.
 - **Aloqa formasi:** hozir `mailto:` ochadi; jonli API'da `content/api/v1/contact-us/` bor — moslash mumkin.
+- **Media CORS:** `static.prorun.uz` `Access-Control-Allow-Origin` qaytarmaydi → Instagram story rasmi
+  (`modules/competition/story.ts`, canvas) musobaqa fotosini chiza olmaydi va brend panelli variantga tushadi.
+  nginx'da rasmlar uchun `add_header Access-Control-Allow-Origin *;` qo'shilsa, story'da foto chiqadi.
 - **Prod'da `DEBUG=True`:** 404 sahifasi barcha URL'larni ko'rsatadi — backendda o'chirish kerak.
 - Eski musobaqalarda matn faqat `ru` da bo'lishi mumkin — `localize` `ru` ga tushadi.
