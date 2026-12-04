@@ -4,8 +4,8 @@ import { Heading, Text } from '@/shared/ui/typography'
 /** Login/Register/Verify sahifalari uchun umumiy markaziy kartochka */
 export function AuthCard({ title, description, children, footer }: { title: string; description?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="page-container flex justify-center py-10 md:py-16">
-      <div className="flex w-full max-w-[480px] flex-col gap-6 rounded-3xl border bg-card p-6 shadow-card sm:p-9">
+    <div className="page-container flex justify-center py-6 md:py-10">
+      <div className="flex w-full max-w-[480px] flex-col gap-5 rounded-3xl border bg-card p-5 shadow-card sm:gap-6 sm:p-8">
         <div className="flex flex-col gap-2">
           <Heading as="h1" variant="h2">
             {title}

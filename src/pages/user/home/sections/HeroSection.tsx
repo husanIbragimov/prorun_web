@@ -4,10 +4,11 @@ import { usePresentCompetitions } from '@/modules/competition/queries'
 import { ROUTES } from '@/shared/config/routes'
 import { useT } from '@/shared/i18n/useT'
 import { mediaUrl } from '@/shared/lib/media'
+import { cn } from '@/shared/lib/utils'
 import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { Skeleton } from '@/shared/ui/skeleton'
-import { Heading, Text } from '@/shared/ui/typography'
+import { Heading, headingVariants, Text } from '@/shared/ui/typography'
 
 const heroButtonClass =
   'flex-auto px-2 text-[13px] min-[380px]:px-3 min-[380px]:text-sm sm:flex-none sm:px-6 sm:text-base'
@@ -30,7 +31,9 @@ export function HeroSection() {
         <div className="flex min-w-0 flex-[1_1_460px] flex-col justify-center gap-6 p-5 min-[380px]:p-6 sm:p-10 lg:p-14">
           {featured && <Badge size="lg">{hero.badge}</Badge>}
           <Heading as="h1" variant="display">
-            {hero.title}
+            {hero.title}{' '}
+            {/* Ikkinchi qism — kichikroq va yashil: asosiy soʻz ("Yugurish") koʻzga birinchi tashlanadi */}
+            <span className={cn(headingVariants({ variant: 'h2' }), 'mt-2 block text-[clamp(26.4px,3.3vw,35.2px)] text-primary sm:mt-3')}>{hero.titleAccent}</span>
           </Heading>
           <Text variant="lead" className="max-w-[500px]">
             {hero.lead}

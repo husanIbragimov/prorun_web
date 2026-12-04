@@ -1,6 +1,7 @@
 import { ArrowRight, Flag } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useCompetitionHistory } from '@/modules/account/queries'
+import { shirtSizeLabel } from '@/modules/account/types'
 import { useAuth } from '@/modules/auth/context'
 import { CompetitionMiniCard } from '@/modules/competition/components/CompetitionMiniCard'
 import { PlaceBadge } from '@/modules/competition/components/PlaceBadge'
@@ -29,7 +30,7 @@ export default function ProfileOverviewPage() {
     { label: t.form.country, value: user.country_name },
     { label: t.form.gender, value: user.gender && user.gender !== 'none' ? t.gender[user.gender] : null },
     { label: t.form.birthday, value: user.birthday ? formatDate(user.birthday) : null },
-    { label: t.form.shirtSize, value: user.size && user.size !== 'none' ? user.size.toUpperCase() : null },
+    { label: t.form.shirtSize, value: user.size && user.size !== 'none' ? shirtSizeLabel(user.size) : null },
   ]
   const missingInfo = !user.birthday || !user.size || user.size === 'none'
 

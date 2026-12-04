@@ -6,7 +6,7 @@ import { formatNumber } from '@/shared/lib/format'
  */
 export const uz = {
   meta: {
-    tagline: 'Yugurish zamonaviy!',
+    tagline: 'Yugurish — zamonaviy hayot tarzi!',
   },
 
   language: {
@@ -55,6 +55,8 @@ export const uz = {
     phone: 'Telefon raqami',
     password: 'Parol',
     passwordHint: '6–16 belgi',
+    repeatPassword: 'Parolni takrorlang',
+    passwordMismatch: 'Parollar mos emas',
     smsCode: 'SMS kod',
     firstName: 'Ism',
     lastName: 'Familiya',
@@ -65,6 +67,8 @@ export const uz = {
     gender: 'Jinsi',
     shirtSize: 'Futbolka oʻlchami',
     country: 'Mamlakat',
+    countrySearch: 'Mamlakatni qidiring',
+    countryNotFound: 'Mamlakat topilmadi',
     club: 'Klub',
     avatar: 'Profil rasmi',
   },
@@ -115,7 +119,8 @@ export const uz = {
   home: {
     hero: {
       badge: 'Roʻyxatdan oʻtish ochiq',
-      title: 'Yugurish zamonaviy!',
+      title: 'Yugurish',
+      titleAccent: 'zamonaviy hayot tarzi!',
       lead: 'Oʻzbekistondagi yugurish musobaqalariga bir necha daqiqada roʻyxatdan oʻting, start raqamingizni oling va natijalaringizni kuzating.',
       chooseEvent: 'Tadbir tanlash',
       findResult: 'Natijamni topish',
@@ -329,6 +334,12 @@ export const uz = {
       avatarHint: (mb: number) => `Start paketini berishda shaxsni tasdiqlash uchun. ${mb} MB gacha`,
       avatarTooBig: (mb: number) => `Rasm hajmi ${mb} MB dan oshmasin`,
       submit: 'Davom etish',
+      steps: ['Shaxsiy maʼlumotlar', 'Aloqa va parol', 'Rasm va oʻlcham'],
+      stepOf: (current: number, total: number) => `${current}-qadam / ${total}`,
+      next: 'Keyingi',
+      back: 'Orqaga',
+      choosePhoto: 'Rasm tanlash',
+      changePhoto: 'Boshqa rasm',
     },
     verify: {
       documentTitle: 'Telefonni tasdiqlash',
@@ -348,8 +359,6 @@ export const uz = {
       back: 'Kirish sahifasiga qaytish',
       sendCode: 'Kod yuborish',
       newPassword: 'Yangi parol',
-      repeatPassword: 'Parolni takrorlang',
-      mismatch: 'Parollar mos emas',
       submit: 'Parolni saqlash',
       success: 'Parol yangilandi. Yangi parol bilan kiring.',
     },

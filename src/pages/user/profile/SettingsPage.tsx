@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { useCountries, useSportClubs, useUpdateProfile } from '@/modules/account/queries'
-import { GENDERS, SHIRT_SIZES, type Gender, type ProfileUpdate, type ShirtSize } from '@/modules/account/types'
+import { GENDERS, SHIRT_SIZES, shirtSizeLabel, type Gender, type ProfileUpdate, type ShirtSize } from '@/modules/account/types'
 import { useAuth } from '@/modules/auth/context'
 import { FormField } from '@/shared/components/FormField'
 import { useDocumentTitle } from '@/shared/lib/useDocumentTitle'
@@ -89,7 +89,7 @@ export default function SettingsPage() {
                 <SelectItem value={NONE}>{t.common.notSelected}</SelectItem>
                 {SHIRT_SIZES.map((size) => (
                   <SelectItem key={size} value={size}>
-                    {size.toUpperCase()}
+                    {shirtSizeLabel(size)}
                   </SelectItem>
                 ))}
               </SelectContent>

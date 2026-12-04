@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
           <FormField label={text.newPassword} hint={t.form.passwordHint}>
             {(props) => <PasswordInput {...props} name="password" autoComplete="new-password" minLength={6} maxLength={16} required />}
           </FormField>
-          <FormField label={text.repeatPassword} error={mismatch ? text.mismatch : undefined}>
+          <FormField label={t.form.repeatPassword} error={mismatch ? t.form.passwordMismatch : undefined}>
             {(props) => <PasswordInput {...props} name="password2" autoComplete="new-password" minLength={6} maxLength={16} required />}
           </FormField>
           <FormError message={reset.error?.message} />

@@ -8,6 +8,12 @@ export const GENDERS: Gender[] = ['none', 'male', 'female']
 
 export const SHIRT_SIZES: ShirtSize[] = ['xs', 's', 'm', 'l', 'xl', 'xxl', 'xxxl', 'xxxxl']
 
+/** Ko'rinadigan nom: `xxxl` → `3XL` — uzun "XXXXL" tor chipga sig'maydi */
+export function shirtSizeLabel(size: ShirtSize) {
+  const extra = size.match(/^(x{3,})l$/)
+  return extra ? `${extra[1].length}XL` : size.toUpperCase()
+}
+
 /** Backend `validate_file_size` chegarasi */
 export const MAX_AVATAR_MB = 5
 
