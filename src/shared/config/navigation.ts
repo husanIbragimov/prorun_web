@@ -1,4 +1,16 @@
-import { CalendarDays, Flag, House, Newspaper, User, Users, type LucideIcon } from 'lucide-react'
+import {
+  CalendarDays,
+  Flag,
+  History,
+  House,
+  LayoutGrid,
+  Medal,
+  Newspaper,
+  Settings,
+  User,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Messages } from '@/shared/i18n/messages'
 import { ROUTES } from './routes'
 
@@ -28,12 +40,12 @@ export const MOBILE_NAV: (NavItem & { icon: LucideIcon })[] = [
   { labelKey: 'profile', to: ROUTES.profile, icon: User },
 ]
 
-/** Profil ichidagi tablar */
-export const PROFILE_NAV: NavItem[] = [
-  { labelKey: 'overview', to: ROUTES.profile, end: true },
-  { labelKey: 'history', to: ROUTES.myCompetitions },
-  { labelKey: 'medals', to: ROUTES.medals },
-  { labelKey: 'settings', to: ROUTES.settings },
+/** Profil ichidagi tablar — mobilda faqat ikonka */
+export const PROFILE_NAV: (NavItem & { icon: LucideIcon })[] = [
+  { labelKey: 'overview', to: ROUTES.profile, end: true, icon: LayoutGrid },
+  { labelKey: 'history', to: ROUTES.myCompetitions, icon: History },
+  { labelKey: 'medals', to: ROUTES.medals, icon: Medal },
+  { labelKey: 'settings', to: ROUTES.settings, icon: Settings },
 ]
 
 /** Admin panel menyusi — yangi bo'lim qo'shilganda shu yerga yoziladi */

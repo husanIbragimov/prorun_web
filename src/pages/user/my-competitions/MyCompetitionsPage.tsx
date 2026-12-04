@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react'
+import { CalendarClock, CalendarDays, History, Ticket, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CompetitionMiniCard } from '@/modules/competition/components/CompetitionMiniCard'
@@ -21,8 +21,14 @@ import { TicketCard } from './TicketCard'
 
 type Tab = 'active' | 'upcoming' | 'past'
 
+const TABS: { value: Tab; icon: LucideIcon }[] = [
+  { value: 'active', icon: Ticket },
+  { value: 'upcoming', icon: CalendarClock },
+  { value: 'past', icon: History },
+]
+
 // segment variant klasslari guruh selektori bilan kuchliroq — mobil uchun `!` kerak
-const TRIGGER_CLASS = 'max-sm:flex-1! max-sm:gap-1! max-sm:px-1.5! max-sm:text-[13px]!'
+const TRIGGER_CLASS = 'max-sm:flex-1! max-sm:gap-1.5! max-sm:px-1.5!'
 
 export default function MyCompetitionsPage() {
   const t = useT()
@@ -44,17 +50,18 @@ export default function MyCompetitionsPage() {
       <PageHeader title={text.title} description={text.description} />
 
       <Tabs value={tab} onValueChange={(value) => setTab(value as Tab)} className="gap-6">
-        {/* Mobilda uchala tab bitta qatorda: ru/en da matn uzunroq, shuning uchun ixchamroq */}
+        {/* Mobilda ikonka + son: ru/en da matn uchala tabni bir qatorga sig'dirmaydi */}
         <TabsList variant="segment" aria-label={text.status} className="w-full flex-nowrap sm:w-fit">
-          <TabsTrigger value="active" className={TRIGGER_CLASS}>
-            {text.tabs.active} {active.data && <Count value={active.data.length} />}
-          </TabsTrigger>
-          <TabsTrigger value="upcoming" className={TRIGGER_CLASS}>
-            {text.tabs.upcoming} {upcoming.data && <Count value={upcoming.data.length} />}
-          </TabsTrigger>
-          <TabsTrigger value="past" className={TRIGGER_CLASS}>
-            {text.tabs.past} {past.data && <Count value={past.data.length} />}
-          </TabsTrigger>
+          {TABS.map(({ value, icon: Icon }) => {
+            const count = { active, upcoming, past }[value].data?.length
+            return (
+              <TabsTrigger key={value} value={value} title={text.tabs[value]} className={TRIGGER_CLASS}>
+                <Icon className="size-5 sm:hidden" aria-hidden />
+                <span className="max-sm:sr-only">{text.tabs[value]}</span>
+                {count !== undefined && <Count value={count} />}
+              </TabsTrigger>
+            )
+          })}
         </TabsList>
 
         <TabsContent value="active">

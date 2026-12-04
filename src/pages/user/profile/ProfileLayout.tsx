@@ -1,4 +1,4 @@
-import { Share } from 'lucide-react'
+import { Pencil, Share } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useAuth } from '@/modules/auth/context'
@@ -49,7 +49,8 @@ export default function ProfileLayout() {
         <div className="relative -mt-14 flex flex-wrap items-end gap-6 px-6 pb-7 sm:items-start md:px-8">
           <AvatarEditor user={user} name={fullName} />
           {/* sm+ da ism avatar yonida — muqova ostiga tushishi uchun avatar muqovaga kirgan joydan pastroqdan boshlanadi */}
-          <div className="flex flex-[1_1_280px] flex-col gap-1.5 pb-1.5 sm:pt-17">
+          {/* Mobilda ism pastga tushadi, ikonka-tugmalar avatar qatorida o'ngda turadi */}
+          <div className="flex flex-[1_1_280px] flex-col gap-1.5 pb-1.5 max-sm:order-last sm:pt-17">
             <Heading as="h1" variant="h2" className="min-w-0">
               {fullName || user.phone_number}
             </Heading>
@@ -58,9 +59,12 @@ export default function ProfileLayout() {
               <span>{t.profile.club(user.club_name)}</span>
             </div>
           </div>
-          <div className="flex gap-3 max-sm:w-full sm:pt-17">
-            <Button asChild variant="outline" size="lg" className="max-sm:flex-1">
-              <NavLink to={ROUTES.settings}>{t.profile.edit}</NavLink>
+          <div className="flex gap-3 max-sm:ml-auto sm:pt-17">
+            <Button asChild variant="outline" size="lg" className="max-sm:size-[52px] max-sm:px-0">
+              <NavLink to={ROUTES.settings} aria-label={t.profile.edit} title={t.profile.edit}>
+                <Pencil aria-hidden />
+                <span className="max-sm:hidden">{t.profile.edit}</span>
+              </NavLink>
             </Button>
             <Button
               variant="outline"
@@ -88,14 +92,17 @@ export default function ProfileLayout() {
             key={item.to}
             to={item.to}
             end={item.end}
+            title={t.nav[item.labelKey]}
             className={({ isActive }) =>
               cn(
-                'border-b-2 px-4 py-3.5 text-[15px] font-medium whitespace-nowrap text-muted-foreground hover:text-foreground',
+                'flex min-h-11 items-center justify-center gap-2 border-b-2 px-4 py-3.5 text-[15px] font-medium whitespace-nowrap text-muted-foreground hover:text-foreground max-sm:flex-1',
                 isActive ? 'border-primary font-semibold text-secondary-foreground' : 'border-transparent',
               )
             }
           >
-            {t.nav[item.labelKey]}
+            <item.icon className="size-5 sm:size-4" aria-hidden />
+            {/* Mobilda faqat ikonka — matn ekran o'quvchi uchun qoladi */}
+            <span className="max-sm:sr-only">{t.nav[item.labelKey]}</span>
           </NavLink>
         ))}
       </nav>
