@@ -117,6 +117,15 @@ export const en: Messages = {
     address: 'Tashkent, 16 Okkurgan Street — “Yoshlik” sports complex',
   },
 
+  install: {
+    title: 'Install the ProRun app',
+    description: 'Races and results always at hand — right from your phone’s home screen.',
+    action: 'Install',
+    iosShare: 'Tap “Share” in Safari',
+    iosAdd: 'Choose “Add to Home Screen”',
+    iosLoginNote: 'The first time you open the app, you’ll need to sign in once more.',
+  },
+
   home: {
     hero: {
       badge: 'Registration open',

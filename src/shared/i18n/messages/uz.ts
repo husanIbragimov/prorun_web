@@ -117,6 +117,15 @@ export const uz = {
     address: 'Toshkent, Okqoʻrgʻon koʻchasi, 16 — «Yoshlik» sport majmuasi',
   },
 
+  install: {
+    title: 'ProRun ilovasini oʻrnating',
+    description: 'Musobaqalar va natijalar doim qoʻl ostida — telefoningiz bosh ekranidan.',
+    action: 'Oʻrnatish',
+    iosShare: 'Safarida «Ulashish» tugmasini bosing',
+    iosAdd: '«Bosh ekranga qoʻshish» ni tanlang',
+    iosLoginNote: 'Ilovani birinchi ochganda hisobingizga bir marta qayta kirasiz.',
+  },
+
   home: {
     hero: {
       badge: 'Roʻyxatdan oʻtish ochiq',

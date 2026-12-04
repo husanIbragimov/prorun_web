@@ -4,6 +4,7 @@ import { PageLoader } from '@/shared/components/QueryState'
 import { useT } from '@/shared/i18n/useT'
 import { Footer } from '@/widgets/Footer'
 import { Header } from '@/widgets/Header'
+import { InstallAppBanner } from '@/widgets/InstallAppBanner'
 import { MobileTabBar } from '@/widgets/MobileTabBar'
 
 /** Foydalanuvchi sayti: Header + sahifa + Footer (+ mobil tab bar) */
@@ -25,6 +26,7 @@ export function UserLayout() {
       </a>
       <Header />
       <main id="main" className="flex-1">
+        <InstallAppBanner />
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

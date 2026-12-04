@@ -82,6 +82,14 @@ Komponent → useXxx() (modules/*/queries.ts) → xxxApi (modules/*/api.ts) → 
 - Marshrut himoyasi `modules/auth/guards.tsx`: `RequireAuth`, `RequireAdmin`, `GuestOnly`.
 - Login'dan keyin `?next=` ga qaytadi (`safeRedirect` — faqat ichki yo'llar).
 
+## PWA (ilova sifatida o'rnatish)
+
+- `vite-plugin-pwa` (`vite.config.ts`): manifest + Workbox service worker (`autoUpdate`). API so'rovlari keshlanmaydi.
+- Ikonkalar `public/favicon.svg` dan: `npm run pwa:icons` (`pwa-assets.config.ts`).
+- iOS meta teglari `index.html` da; `viewport-fit=cover` — pastki/yon qismlar `env(safe-area-inset-*)` bilan.
+- O'rnatish taklifi: `shared/lib/installPrompt.ts` (Android `beforeinstallprompt`, iOS — qo'lda qadamlar)
+  + `widgets/InstallAppBanner` (mobil, 30 kunga yopiladi). Service worker faqat HTTPS (yoki localhost) da ishlaydi.
+
 ## Yangi user sahifasi qo'shish
 
 1. `src/pages/user/<nom>/<Nom>Page.tsx` — `export default function`.
