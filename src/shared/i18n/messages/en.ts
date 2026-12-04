@@ -210,7 +210,7 @@ export const en: Messages = {
       copyLink: 'Copy link',
       linkCopied: 'Link copied',
       theme: 'Story colour',
-      themes: { dark: 'Dark', light: 'Light' },
+      themes: { dark: 'Night', light: 'Day' },
       previewAlt: (title: string) => `${title} — Instagram story`,
       renderError: 'Couldn’t prepare the story image.',
       shareError: 'Couldn’t share. Download the image and post it via Instagram.',

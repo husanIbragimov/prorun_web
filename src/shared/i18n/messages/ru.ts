@@ -210,7 +210,7 @@ export const ru: Messages = {
       copyLink: 'Скопировать ссылку',
       linkCopied: 'Ссылка скопирована',
       theme: 'Цвет сторис',
-      themes: { dark: 'Тёмная', light: 'Светлая' },
+      themes: { dark: 'Ночь', light: 'День' },
       previewAlt: (title: string) => `${title} — сторис для Instagram`,
       renderError: 'Не удалось подготовить картинку.',
       shareError: 'Не удалось поделиться. Скачайте картинку и опубликуйте её через Instagram.',
