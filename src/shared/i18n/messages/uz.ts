@@ -15,6 +15,7 @@ export const uz = {
 
   common: {
     all: 'Barchasi',
+    viewAll: 'Hammasi',
     showMore: 'Yana koʻrsatish',
     loadMore: 'Yana yuklash',
     loading: 'Yuklanmoqda',
@@ -138,7 +139,6 @@ export const uz = {
       description: 'Roʻyxatdan oʻtish ochiq',
       emptyTitle: 'Hozircha ochiq roʻyxat yoʻq',
       emptyDescription: 'Yangi musobaqalar eʼlon qilinganda shu yerda chiqadi. Telegram kanalimizni kuzatib boring.',
-      viewAll: 'Hammasini koʻrish',
     },
     results: {
       title: 'Natijalar',

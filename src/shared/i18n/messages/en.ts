@@ -15,6 +15,7 @@ export const en: Messages = {
 
   common: {
     all: 'All',
+    viewAll: 'All',
     showMore: 'Show more',
     loadMore: 'Load more',
     loading: 'Loading',
@@ -138,7 +139,6 @@ export const en: Messages = {
       description: 'Registration is open',
       emptyTitle: 'No open registrations yet',
       emptyDescription: 'New competitions will appear here once announced. Follow our Telegram channel.',
-      viewAll: 'View all',
     },
     results: {
       title: 'Results',
